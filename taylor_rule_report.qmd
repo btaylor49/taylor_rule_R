@@ -14,7 +14,8 @@ execute:
   message: false
 ---
 # Purpose of This Project
-I created this project to further familiarize myself with data visualization, economic data collection, and econometrics using R. I also set out to learn more about how the Federal Reserve makes decisions around setting the Federal Funds Rate. In practice, the Federal Open Market Committee sets a target range for the Federal Funds Rate. Rules like the Taylor Rule are used and modeled as guides rather than strict mathematical rules. When I discuss the results of my regression, you will see some of the issues with using a rule like this as a strict mathematical rule. In this project, I created a data visualization of the actual Federal Funds Rate alongside the Taylor Rule suggestion rate using the calculation supplied by the Federal Reserve. Inspiration for my visualization can be found here on the St. Louis Federal Reserve website: https://fred.stlouisfed.org/blog/2014/04/the-taylor-rule
+I created this project to further familiarize myself with data visualization, economic data collection, and econometrics using R. I also set out to learn more about how the Federal Reserve makes decisions around setting the Federal Funds Rate. In practice, the Federal Open Market Committee sets a target range for the Federal Funds Rate. Rules like the Taylor Rule are used and modeled as guides rather than strict mathematical rules. When I discuss the results of my regression, you will see some of the issues with using a rule like this as a strict mathematical rule. In this project, I created a data visualization of the actual Federal Funds Rate alongside the Taylor Rule suggestion rate using the calculation supplied by the Federal Reserve. Inspiration for my visualization can be found here on the St. Louis Federal Reserve website: 
+https://fred.stlouisfed.org/blog/2014/04/the-taylor-rule
 
 I specifically chose the years 1987 - 2007 to narrow the analysis to years that happened before or after significant macro economic events for simplification purposes. You can also check their calculated rates against mine in my visualization. Afterwards, I ran a simple regression and plotted the residuals across time; due to autocorrelation, I ran a Breusch Godfrey test afterwards, but still found evidence of serial correlation. I end with my final thoughts and what I learned from completing this project. 
 
@@ -264,6 +265,7 @@ Because our plot suggests our residuals are all positively auto correlated, I ra
 lmtest::bgtest(ols_model, order = 4)
 ```
 Our p-value is significantly below the 0.05 threshold so we reject the null hypothesis. Our residuals show serial correlation across 4 quarters. We can no longer rely on the results of our original OLS model. This can be expected as the Federal Reserve gradually adjusts the interest rate. Our model currently does not adjust for last quarters FFR. The last thing I test is an OLS model with a lagged FFR to control for this. Intuitively, if our model predicts a sharper decline in the FFR while the actual rate declines only gradually, then our model is under predicting the rate in consecutive quarters; it is worth testing a lagged model to adjust for this. 
+
 # Lagged FFR model
 ```{r}
 #| message: false
